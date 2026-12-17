@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VANTAGE | AI Strategy Simulation Platform</title>
+    <meta
+      name="description"
+      content="VANTAGE turns strategic plans into living, branching simulations so executive teams and investors can compare futures before committing."
+    />
+    <meta property="og:title" content="VANTAGE | AI Strategy Simulation Platform" />
+    <meta
+      property="og:description"
+      content="Explore the interactive Living Wave simulation and request password protected proof of concept access."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/aistudio/logo-header_23013f84.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vantage-theme');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+          } else {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
+
+      <!-- Full-Width Sticky Header: Logo Left, Links & Controls Right -->
+      <header class="site-header">
+        <div class="nav-inner">
+          <a id="brand-home-link" href="#vision" aria-label="VANTAGE home" class="brand-link">
+            <img
+              id="brand-logo-img"
+              src="/assets/aistudio/logo-header_23013f84.png"
+              alt="VANTAGE"
+              width="871"
+              height="200"
+              class="brand-logo"
+            />
+          </a>
+
+          <div class="nav-right">
+            <nav aria-label="Primary navigation" class="desktop-nav">
+              <a href="#vision" class="desktop-nav-link title-4 is-active" aria-current="location">Product</a>
+              <a href="#simulation" class="desktop-nav-link title-4">Simulation</a>
+              <a href="#architecture" class="desktop-nav-link title-4">Architecture</a>
+              <a href="#investors" class="desktop-nav-link title-4">Investors</a>
+              <a href="#faq" class="desktop-nav-link title-4">FAQ</a>
+            </nav>
+
+            <button
+              id="btn-theme-toggle"
+              type="button"
+              aria-label="Switch to light mode"
+              title="Switch to light mode"
+              class="icon-circle-btn"
+            >
+              <svg id="icon-sun" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z" />
+              </svg>
+              <svg id="icon-moon" class="is-hidden" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              data-open-investor-modal
+              class="btn btn-primary button-sm nav-cta-desktop"
+            >
+              Request POC access
+            </button>
+
+            <button
+              id="btn-mobile-menu"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-navigation-panel"
+              aria-label="Open navigation menu"
+              class="icon-circle-btn icon-circle-btn--panel mobile-menu-trigger"
+            >
+              <span id="mobile-menu-icon-wrap" class="menu-icon-wrap">
+                <svg id="icon-menu-open" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z" />
+                </svg>
+                <svg id="icon-menu-close" class="is-hidden" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer (2-Column Grid) -->
+      <div id="mobile-navigation-panel" aria-hidden="true" class="mobile-drawer">
+        <div class="mobile-drawer-inner">
+          <div>
+            <span class="caption-4 font-mono-data text-muted">Navigate brief</span>
+            <nav aria-label="Mobile navigation" class="mobile-nav-grid">
+              <a href="#vision" class="mobile-nav-tile is-active" style="transition-delay: 0ms;">
+                <span class="caption-5 font-mono-data text-cyan">01.</span>
+                <span class="title-3">Product</span>
+              </a>
+              <a href="#simulation" class="mobile-nav-tile" style="transition-delay: 60ms;">
+                <span class="caption-5 font-mono-data text-cyan">02.</span>
+                <span class="title-3">Simulation</span>
+              </a>
+              <a href="#architecture" class="mobile-nav-tile" style="transition-delay: 120ms;">
+                <span class="caption-5 font-mono-data text-cyan">03.</span>
+                <span class="title-3">Architecture</span>
+              </a>
+              <a href="#investors" class="mobile-nav-tile" style="transition-delay: 180ms;">
+                <span class="caption-5 font-mono-data text-cyan">04.</span>
+                <span class="title-3">Investors</span>
+              </a>
+              <a href="#faq" class="mobile-nav-tile mobile-nav-tile--span" style="transition-delay: 240ms;">
+                <span class="caption-5 font-mono-data text-cyan">05.</span>
+                <span class="title-3">FAQ</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="mobile-drawer-footer">
+            <div class="mobile-status-grid">
+              <div class="mobile-status-card">
+                <span class="caption-5 font-mono-data text-muted">POC status</span>
+                <span class="caption-3 text-emerald">Deployed live</span>
+              </div>
+              <div class="mobile-status-card">
+                <span class="caption-5 font-mono-data text-muted">Phase 1 target</span>
+                <span class="caption-3 text-primary">90 day sprint</span>
+              </div>
+            </div>
+            <button type="button" data-open-investor-modal class="btn btn-primary btn-full button-md">
+              Request POC access
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main id="main-content" class="app-main">
+        <!-- Custom 404 Route View -->
+        <section id="not-found-view" aria-label="Page not found" class="not-found-section is-hidden">
+          <div class="not-found-card">
+            <span class="caption-3 font-mono-data text-cyan">Error 404 · Route unavailable</span>
+            <h1 class="heading-2 text-primary">This branch does not exist</h1>
+            <p class="body-3 text-muted">
+              The page or section you requested could not be found on the VANTAGE
+              investor brief. Return to the primary timeline to explore the live preview.
+            </p>
+            <button id="btn-return-home" type="button" class="btn btn-primary button-sm">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z" />
+              </svg>
+              <span>Return to investor brief</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Landing Views -->
+        <div id="landing-views">
+          <!-- HERO SECTION -->
+          <section id="vision" class="section-hero">
+            <div class="container-lg">
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <div class="hero-meta-row caption-5 responsive-cap font-mono-data text-muted">
+                    <span>Proof of concept</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Investor brief</span>
+                    <span aria-hidden="true">·</span>
+                    <span>October 2026</span>
+                  </div>
+
+                  <h1 class="heading-1 hero-headline-gradient" style="max-width: 680px;">
+                    See your strategy<br />before you commit.
+                  </h1>
+
+                  <p class="body-3 text-muted" style="max-width: 680px;">
+                    VANTAGE turns static executive roadmaps into living, branching
+                    simulations so leadership teams and backers can test risks,
+                    compare outcomes, and build conviction before choosing a path.
+                  </p>
+
+                  <div class="hero-cta-row">
+                    <button type="button" data-open-investor-modal class="btn btn-primary button-sm">
+                      <span>Request POC access</span>
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z" />
+                      </svg>
+                    </button>
+
+                    <a href="#simulation" class="hero-explore-link button-sm">
+                      <span>Explore preview</span>
+                      <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z" />
+                      </svg>
+                    </a>
+                  </div>
+
+                  <p class="caption-5 responsive-cap text-subtle">
+                    Live proof of concept deployed · Six target sectors · 90 day Phase 1 build
+                  </p>
+                </div>
+
+                <div class="hero-visual">
+                  <figure
+                    aria-label="Illustrative preview of the Living Wave with a baseline plan and an alternative scenario"
+                    class="preview-card"
+                  >
+                    <div class="preview-card-head">
+                      <span class="title-4 text-primary">Living Wave Preview</span>
+                      <span class="caption-5 font-mono-data text-muted">Illustrative sample</span>
+                    </div>
+
+                    <div class="preview-svg-wrap">
+                      <svg
+                        viewBox="0 0 560 250"
+                        role="img"
+                        aria-label="Baseline strategic timeline wave in blue with an amber alternative scenario branch"
+                        class="preview-svg"
+                      >
+                        <line x1="20" y1="145" x2="540" y2="145" stroke="var(--vx-border)" stroke-dasharray="4 4" stroke-width="1" />
+                        <path d="M20,145 Q110,85 200,145 T380,145 T540,115" fill="none" stroke="var(--vx-wave-cyan)" stroke-width="3" stroke-linecap="round" />
+                        <path d="M380,145 Q440,210 540,185" fill="none" stroke="var(--vx-wave-amber)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+                        <circle cx="20" cy="145" r="6" fill="var(--vx-wave-emerald)" />
+                        <circle cx="200" cy="145" r="6" fill="var(--vx-wave-emerald)" />
+                        <circle cx="290" cy="122" r="8" fill="var(--vx-bg)" stroke="var(--vx-wave-cyan)" stroke-width="3" />
+                        <circle cx="380" cy="145" r="6" fill="var(--vx-wave-cyan)" />
+                        <circle cx="540" cy="185" r="6" fill="var(--vx-wave-amber)" />
+                        <text x="290" y="100" fill="var(--vx-muted)" font-size="12" text-anchor="middle" font-family="var(--font-mono)">Active milestone</text>
+                        <text x="462" y="228" fill="var(--vx-wave-amber)" font-size="12" text-anchor="middle" font-family="var(--font-mono)">Alternative: +3 mo R&amp;D</text>
+                      </svg>
+                    </div>
+
+                    <div class="preview-tiles">
+                      <div class="preview-tile">
+                        <span class="caption-5 font-mono-data text-cyan">Baseline · Planned</span>
+                        <span class="title-4 text-primary">Global beta launch</span>
+                      </div>
+                      <div class="preview-tile">
+                        <span class="caption-5 font-mono-data text-amber">Alternative · Scenario</span>
+                        <span class="title-4 text-primary">Delay launch 3 months</span>
+                      </div>
+                    </div>
+
+                    <p class="caption-5 responsive-cap-body text-muted" style="margin-top: 0.75rem;">
+                      AI insight concept: flags engineering contention ahead of beta launch and tests a delayed R&amp;D branch.
+                    </p>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- Three Overview Pillars (2+1 Mobile Grid) -->
+              <div class="hero-pillars">
+                <article class="hero-pillar-card">
+                  <span class="caption-5 font-mono-data text-subtle">01.</span>
+                  <h2 class="heading-6 text-primary">Visualise</h2>
+                  <p class="body-6 text-muted">
+                    A Living Wave that renders milestones and strategic momentum in place of static Gantt clutter. Live in the proof of concept today.
+                  </p>
+                </article>
+                <article class="hero-pillar-card">
+                  <span class="caption-5 font-mono-data text-subtle">02.</span>
+                  <h2 class="heading-6 text-primary">Analyse</h2>
+                  <p class="body-6 text-muted">
+                    Flags timeline overruns and resource conflicts against structured frameworks such as RICE. Shown as a concept preview in this demo.
+                  </p>
+                </article>
+                <article class="hero-pillar-card">
+                  <span class="caption-5 font-mono-data text-subtle">03.</span>
+                  <h2 class="heading-6 text-primary">Simulate</h2>
+                  <p class="body-6 text-muted">
+                    Sprouts parallel futures, scores probability with Monte Carlo models, and commits to the strongest path. Confidence values here are illustrative.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- INTERACTIVE WAVE SIMULATOR -->
+          <section id="simulation" class="section-band bg-base">
+            <div class="container-lg reveal-section">
+              <div class="sim-header">
+                <div style="max-width: 42rem;">
+                  <p class="caption-4 font-mono-data text-muted section-kicker">Interactive preview · Sample data</p>
+                  <h2 class="heading-3 text-primary section-title">The Living Wave in action</h2>
+                  <p class="body-6 text-muted">
+                    An illustrative preview modeled on the live wave proof of concept.
+                    Branching, confidence scores, and AI alerts shown here use sample data
+                    while Phases 2 and 3 are built.
+                  </p>
+                </div>
+
+                <div class="sim-controls">
+                  <button
+                    id="btn-sprout-branch"
+                    type="button"
+                    aria-pressed="false"
+                    class="btn btn-surface button-sm sim-btn-span"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-amber" aria-hidden="true">
+                      <path d="M236,188a36,36,0,1,0-48,33.94V156a36,36,0,0,0-36-36H104a12,12,0,0,1-12-12V81.94a36,36,0,1,0-24,0V174.06a36,36,0,1,0,24,0V143.71A35.87,35.87,0,0,0,104,144h48a12,12,0,0,1,12,12v65.94A36,36,0,1,0,236,188ZM68,48A12,12,0,1,1,80,60,12,12,0,0,1,68,48ZM80,220a12,12,0,1,1,12-12A12,12,0,0,1,80,220Zm120-20a12,12,0,1,1,12-12A12,12,0,0,1,200,200Z" />
+                    </svg>
+                    <span id="sprout-branch-label">Sprout branch (+3 mo R&amp;D)</span>
+                  </button>
+
+                  <button id="btn-commit-primary" type="button" class="btn btn-primary button-sm is-hidden">
+                    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                      <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                    </svg>
+                    <span>Commit primary</span>
+                  </button>
+
+                  <button id="btn-reset-sim" type="button" class="btn btn-ghost button-sm sim-btn-span">
+                    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                      <path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z" />
+                    </svg>
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sim-workspace">
+                <div class="sim-disclosure caption-4 font-mono-data text-muted">
+                  Sample data for illustration. Branching, probability scoring, and AI plan inspection are in active development.
+                </div>
+
+                <div class="sim-topbar">
+                  <div>
+                    <span class="title-3 text-primary" style="display: block;">Project Roadmap</span>
+                    <span class="caption-5 text-muted">Use the scrubber or select any milestone node below</span>
+                  </div>
+
+                  <div class="sim-stats-grid">
+                    <div class="sim-stat-box">
+                      <span class="caption-5 text-muted sim-stat-label">Total</span>
+                      <span class="title-3 font-mono-data text-primary">24</span>
+                    </div>
+                    <div class="sim-stat-box">
+                      <span class="caption-5 text-muted sim-stat-label">Done</span>
+                      <span class="title-3 font-mono-data text-emerald">5</span>
+                    </div>
+                    <div class="sim-stat-box">
+                      <span class="caption-5 text-muted sim-stat-label">Active</span>
+                      <span id="stat-active-count" class="title-3 font-mono-data text-amber">4</span>
+                    </div>
+                    <div class="sim-stat-box">
+                      <span class="caption-5 text-muted sim-stat-label">Conf.</span>
+                      <span id="stat-confidence" class="title-3 font-mono-data text-cyan">87%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sim-filter-bar">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div role="group" aria-label="Filter milestones by phase" class="sim-filter-group">
+                      <button type="button" data-phase="all" aria-pressed="true" class="sim-filter-btn sim-filter-btn--all button-xsm is-active">All</button>
+                      <button type="button" data-phase="pre" aria-pressed="false" class="sim-filter-btn button-xsm">Prelaunch</button>
+                      <button type="button" data-phase="p1" aria-pressed="false" class="sim-filter-btn button-xsm">Phase 1</button>
+                      <button type="button" data-phase="p2" aria-pressed="false" class="sim-filter-btn button-xsm">Phase 2</button>
+                      <button type="button" data-phase="p3" aria-pressed="false" class="sim-filter-btn button-xsm">Phase 3</button>
+                    </div>
+                    <span id="phase-status-text" role="status" aria-live="polite" class="caption-5 text-muted">
+                      Showing all milestones.
+                    </span>
+                  </div>
+
+                  <div class="sim-legend caption-4 text-muted">
+                    <span>Done (emerald)</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Active (blue)</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Horizon (neutral)</span>
+                    <span id="legend-branch-tag" class="is-hidden text-amber">· Branch: +3 mo R&amp;D</span>
+                  </div>
+                </div>
+
+                <div class="sim-canvas-frame">
+                  <div class="sim-canvas-bar">
+                    <div class="sim-ai-row">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="flex-shrink: 0;" aria-hidden="true">
+                        <path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119A8,8,0,0,0,137,123.78L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z" />
+                      </svg>
+                      <span id="sim-ai-message" class="caption-4 sim-ai-msg">
+                        AI copilot concept: select a node or sprout a branch to inspect sample changes.
+                      </span>
+                    </div>
+                    <span id="sim-focused-label" class="caption-5 font-mono-data text-muted" style="flex-shrink: 0;">
+                      Focused: Wave MVP
+                    </span>
+                  </div>
+
+                  <div id="wave-scroll-track" class="sim-svg-track">
+                    <svg
+                      id="waveSvg"
+                      viewBox="0 0 1000 300"
+                      preserveAspectRatio="xMidYMid meet"
+                      role="img"
+                      aria-label="Interactive Living Wave project roadmap"
+                      class="sim-svg"
+                    ></svg>
+                  </div>
+
+                  <div class="sim-canvas-footer caption-4 font-mono-data text-muted">
+                    <span id="sim-status-summary">Status: Live (Week 8) · Progress: 75%</span>
+                    <span id="sim-confidence-summary">Sample confidence: 87%</span>
+                  </div>
+                </div>
+
+                <div class="sim-scrubber-bar">
+                  <div class="sim-range-wrap">
+                    <label for="wave-scrubber" class="caption-3 text-primary" style="flex-shrink: 0;">Wave scrubber</label>
+                    <input id="wave-scrubber" type="range" min="0" max="100" value="45" class="vantage-slider" />
+                  </div>
+
+                  <div class="sim-playback-grid">
+                    <button id="btn-prev-step" type="button" class="btn btn-surface button-xsm">
+                      <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z" />
+                      </svg>
+                      <span>Previous</span>
+                    </button>
+
+                    <button id="btn-auto-flow" type="button" aria-pressed="false" class="btn btn-surface button-xsm">
+                      <svg id="icon-auto-play" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z" />
+                      </svg>
+                      <svg id="icon-auto-pause" class="is-hidden" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z" />
+                      </svg>
+                      <span id="auto-flow-label">Auto flow</span>
+                    </button>
+
+                    <button id="btn-next-step" type="button" class="btn btn-surface button-xsm">
+                      <span>Next</span>
+                      <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="milestones-grid" class="milestones-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1. PROBLEM & INSIGHT -->
+          <section id="problem" class="section-band bg-band">
+            <div class="container-lg reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">The planning gap</p>
+                <h2 class="heading-3 text-primary section-title">Strategic planning breaks in three ways</h2>
+                <p class="body-3 text-muted">
+                  Leadership teams invest heavily in operational software yet still make
+                  board level decisions on static spreadsheets disconnected from AI reasoning.
+                </p>
+              </div>
+
+              <div class="problems-grid">
+                <article class="card-surface problem-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+                    <span class="caption-4 responsive-cap-strong font-mono-data text-muted">01.</span>
+                    <h3 class="heading-5 text-primary">Plans stay static</h3>
+                    <p class="body-6 text-muted">
+                      Gantt charts and roadmaps lock teams into a single brittle forecast. When engineering slips by two weeks, the entire document breaks with no clear view of downstream impact.
+                    </p>
+                  </div>
+                  <div class="problem-callout caption-5 responsive-cap">
+                    No native way to model alternatives without rebuilding from scratch.
+                  </div>
+                </article>
+
+                <article class="card-surface problem-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+                    <span class="caption-4 responsive-cap-strong font-mono-data text-muted">02.</span>
+                    <h3 class="heading-5 text-primary">AI stays disconnected</h3>
+                    <p class="body-6 text-muted">
+                      Leaders explore strategy inside isolated chat threads and then manually copy takeaways into separate planning software. Thinking happens in one tool while planning happens in another.
+                    </p>
+                  </div>
+                  <div class="problem-callout caption-5 responsive-cap">
+                    Separating conversation from visual modeling erodes strategic clarity.
+                  </div>
+                </article>
+
+                <article class="card-surface problem-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+                    <span class="caption-4 responsive-cap-strong font-mono-data text-muted">03.</span>
+                    <h3 class="heading-5 text-primary">Built for ticket queues</h3>
+                    <p class="body-6 text-muted">
+                      Jira, Monday, and Asana optimize for sprint velocity and task backlogs. They serve task managers rather than executives deciding between competing strategic futures.
+                    </p>
+                  </div>
+                  <div class="problem-callout caption-5 responsive-cap">
+                    They track daily tasks instead of board level scenario conviction.
+                  </div>
+                </article>
+              </div>
+
+              <div class="insight-card">
+                <div class="insight-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z" />
+                  </svg>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                  <span class="caption-3 font-mono-data text-muted">The VANTAGE insight</span>
+                  <p class="title-2 text-primary">
+                    Leaders already chat with AI about strategy. They lack a unified workspace
+                    that turns those conversations directly into living, branching simulations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. THREE PILLARS -->
+          <section id="pillars" class="section-band bg-base">
+            <div class="container-lg reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">Product system</p>
+                <h2 class="heading-3 text-primary section-title">Three pillars engineered as one surface</h2>
+                <p class="body-3 text-muted">
+                  Each pillar addresses a distinct planning failure while reinforcing
+                  the others across executive workflows.
+                </p>
+              </div>
+
+              <div class="pillars-stack">
+                <!-- Pillar 01 -->
+                <div class="pillar-row">
+                  <div class="pillar-col" style="display: flex; flex-direction: column; gap: 0.875rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Pillar 01 · Wave timeline (live in POC)</span>
+                    <h3 class="heading-4 text-primary">Momentum instead of dense grids</h3>
+                    <p class="body-3 text-muted">
+                      Strategy moves as a continuous animated wave. Milestones sit as
+                      interactive nodes that reshape automatically as dates shift and
+                      dependencies update.
+                    </p>
+                    <ul class="pillar-list">
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Four milestones visible per viewport to preserve executive clarity over ticket clutter.</span>
+                      </li>
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Micro to macro zoom transitioning smoothly from weekly sprints to five year horizons.</span>
+                      </li>
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Structured side panel editing replacing erratic canvas drag adjustments.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="pillar-col">
+                    <div class="card-surface" style="display: flex; flex-direction: column; gap: 0.875rem;">
+                      <span class="caption-5 responsive-cap font-mono-data text-muted">SVG Quadratic Bezier geometry</span>
+                      <pre class="code-block caption-5 responsive-cap font-mono-data"><code>&lt;path d="M 0,160 Q 150,110 300,160 T 600,160"
+      stroke="var(--vx-wave-cyan)"
+      strokeWidth="3" /&gt;</code></pre>
+                      <div class="pillar-card-meta caption-5 font-mono-data text-muted">
+                        <span>Target frame rate: 60fps</span>
+                        <span>Vector DOM rendering</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pillar 02 -->
+                <div class="pillar-row">
+                  <div class="pillar-col pillar-col--order-1">
+                    <div class="card-surface" style="display: flex; flex-direction: column; gap: 0.875rem;">
+                      <div class="copilot-head">
+                        <span class="title-4 text-primary">VANTAGE AI Copilot Concept</span>
+                        <span class="caption-5 font-mono-data text-muted">In development</span>
+                      </div>
+
+                      <div class="copilot-box body-6 text-primary" style="background-color: var(--vx-panel);">
+                        <span class="caption-4 font-mono-data text-muted" style="display: block; margin-bottom: 0.25rem;">Prompt input</span>
+                        Can we run Global Beta concurrently with CAC registration and community lead hiring?
+                      </div>
+
+                      <div class="copilot-box body-6 text-primary" style="background-color: var(--vx-bg);">
+                        <span class="caption-4 font-mono-data text-cyan" style="display: block; margin-bottom: 0.25rem;">Interrogation alert</span>
+                        Dependency conflict detected. Historical benchmarks slip when key engineering hiring overlaps launch. Suggested action: test a two week buffer.
+                      </div>
+
+                      <div class="copilot-footer">
+                        <span class="copilot-footer-note caption-5 font-mono-data text-muted">
+                          Example scenario query (preview disabled until Phase 3)
+                        </span>
+                        <button type="button" disabled aria-disabled="true" class="btn btn-surface button-xsm" style="flex-shrink: 0;">
+                          Run query
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pillar-col pillar-col--order-2" style="display: flex; flex-direction: column; gap: 0.875rem;">
+                    <span class="caption-4 font-mono-data text-cyan">Pillar 02 · AI analysis layer (in development)</span>
+                    <h3 class="heading-4 text-primary">Plan interrogation rather than generic chat</h3>
+                    <p class="body-3 text-muted">
+                      Grounded in project management frameworks and domain datasets across
+                      technology, construction, and healthcare, the copilot sits beside your
+                      wave to challenge fragile assumptions before resources are committed.
+                    </p>
+                    <ul class="pillar-list">
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Benchmarks roadmaps against OKRs, RICE scoring, Monte Carlo variance, and scenario planning.</span>
+                      </li>
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Proactive conflict flagging catches resource bottlenecks before delivery slips.</span>
+                      </li>
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Plain language remediation proposing concrete schedule and scope alternatives.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Pillar 03 -->
+                <div class="pillar-row">
+                  <div class="pillar-col" style="display: flex; flex-direction: column; gap: 0.875rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-amber">Pillar 03 · Simulation engine (in development)</span>
+                    <h3 class="heading-4 text-primary">Branch, score, and commit futures</h3>
+                    <p class="body-3 text-muted">
+                      Click any milestone node to sprout a parallel scenario branch. The
+                      simulation engine computes Monte Carlo probability scores across each
+                      candidate future so teams compare options clearly.
+                    </p>
+                    <ul class="pillar-list">
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-amber" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Parallel wave sprouting displays diverging paths in amber alongside the baseline.</span>
+                      </li>
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-amber" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Compare mode evaluates schedule delta, burn impact, and confidence side by side.</span>
+                      </li>
+                      <li class="pillar-list-item body-6 text-muted">
+                        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-amber" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true">
+                          <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+                        </svg>
+                        <span>Commit mode promotes an approved branch into the primary wave while archiving prior state.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="pillar-col">
+                    <div class="card-surface" style="display: flex; flex-direction: column; gap: 0.875rem;">
+                      <div class="pillar-card-meta">
+                        <span class="title-4 text-primary">Scenario divergence comparison</span>
+                        <span class="caption-5 font-mono-data text-muted" style="flex-shrink: 0;">Sample data</span>
+                      </div>
+
+                      <div class="divergence-row">
+                        <div>
+                          <span class="title-4 text-primary" style="display: block;">Future A · Standard path</span>
+                          <span class="caption-5 text-muted">Beta in Q3 · Standard build cycle</span>
+                        </div>
+                        <div class="font-mono-data" style="text-align: right; flex-shrink: 0;">
+                          <span class="title-4 text-cyan" style="display: block;">67% conf.</span>
+                          <span class="caption-5 text-muted">High contention</span>
+                        </div>
+                      </div>
+
+                      <div class="divergence-row divergence-row--amber">
+                        <div>
+                          <span class="title-4 text-primary" style="display: block;">Future B · +3 mo R&amp;D pivot</span>
+                          <span class="caption-5 text-muted">Refined AI model · Lower defect rate</span>
+                        </div>
+                        <div class="font-mono-data" style="text-align: right; flex-shrink: 0;">
+                          <span class="title-4 text-emerald" style="display: block;">92% conf.</span>
+                          <span class="caption-5 text-emerald">Lower risk</span>
+                        </div>
+                      </div>
+
+                      <button id="btn-pillar-commit" type="button" class="btn btn-primary btn-full button-sm">
+                        Commit branch in simulator
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. HOW IT WORKS & BOARDROOM USE CASE -->
+          <section id="how-it-works" class="section-band bg-band">
+            <div class="container-lg reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">How VANTAGE works</p>
+                <h2 class="heading-3 text-primary section-title">From plan to conviction in four steps</h2>
+              </div>
+
+              <ol class="steps-grid">
+                <li class="step-card">
+                  <span class="caption-4 responsive-cap-strong font-mono-data text-cyan">Step 01</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Describe the strategy</h3>
+                  <p class="body-6 text-muted">Lay out milestones, dependencies, and timing as a Living Wave.</p>
+                </li>
+                <li class="step-card">
+                  <span class="caption-4 responsive-cap-strong font-mono-data text-cyan">Step 02</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Inspect the plan</h3>
+                  <p class="body-6 text-muted">Review milestone progress and assumptions with planned AI inspection.</p>
+                </li>
+                <li class="step-card">
+                  <span class="caption-4 responsive-cap-strong font-mono-data text-cyan">Step 03</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Explore alternative futures</h3>
+                  <p class="body-6 text-muted">Sprout a parallel branch from the baseline and observe downstream shifts.</p>
+                </li>
+                <li class="step-card">
+                  <span class="caption-4 responsive-cap-strong font-mono-data text-cyan">Step 04</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Compare and commit</h3>
+                  <p class="body-6 text-muted">Evaluate tradeoffs side by side and promote the winning branch as primary.</p>
+                </li>
+              </ol>
+
+              <div class="boardroom-block">
+                <div class="section-head" style="margin-bottom: 1.5rem;">
+                  <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">Boardroom scenario · Target experience</p>
+                  <h3 class="heading-4 text-primary section-title">What if we delay global launch by three months to focus on R&amp;D?</h3>
+                  <p class="body-6 text-muted">
+                    The same boardroom question answered two ways. The VANTAGE column
+                    reflects the target Phase 2 and 3 workflow using illustrative figures.
+                  </p>
+                </div>
+
+                <div class="boardroom-grid">
+                  <article class="boardroom-card" style="background-color: var(--vx-surface);">
+                    <div style="display: flex; flex-direction: column; gap: 0.375rem;">
+                      <span class="caption-5 responsive-cap font-mono-data text-muted">Baseline workflow</span>
+                      <h4 class="heading-5 text-primary">The legacy process</h4>
+                      <p class="body-6 text-muted">
+                        The Strategy Director pauses the meeting, checks engineering capacity,
+                        rebuilds a Gantt chart over the weekend, and mails a static 40 slide
+                        deck that is outdated by Monday afternoon.
+                      </p>
+                    </div>
+
+                    <dl class="boardroom-dl caption-4 responsive-cap-body font-mono-data">
+                      <div class="boardroom-dl-row">
+                        <dt class="text-muted">Launch window</dt>
+                        <dd class="text-primary">Global Beta · Q3</dd>
+                      </div>
+                      <div class="boardroom-dl-row">
+                        <dt class="text-muted">Sample confidence</dt>
+                        <dd class="text-primary">67%</dd>
+                      </div>
+                      <div class="boardroom-dl-row">
+                        <dt class="text-muted">Deliverable</dt>
+                        <dd class="text-primary">Static slide deck</dd>
+                      </div>
+                    </dl>
+                  </article>
+
+                  <article class="boardroom-card boardroom-card--amber">
+                    <div style="display: flex; flex-direction: column; gap: 0.375rem;">
+                      <span class="caption-5 responsive-cap font-mono-data text-amber">Alternative branch · Concept</span>
+                      <h4 class="heading-5 text-primary">The VANTAGE workflow</h4>
+                      <p class="body-6 text-muted">
+                        The Strategy Director prompts the scenario directly inside VANTAGE.
+                        A scored alternative wave renders beside the baseline within seconds
+                        so the board debates two clear futures rather than task lists.
+                      </p>
+                    </div>
+
+                    <dl class="boardroom-dl caption-4 responsive-cap-body font-mono-data">
+                      <div class="boardroom-dl-row">
+                        <dt class="text-muted">Launch window</dt>
+                        <dd class="text-primary">Global Beta · +3 months</dd>
+                      </div>
+                      <div class="boardroom-dl-row">
+                        <dt class="text-muted">Sample confidence</dt>
+                        <dd class="text-emerald">92% (illustrative)</dd>
+                      </div>
+                      <div class="boardroom-dl-row">
+                        <dt class="text-muted">Deliverable</dt>
+                        <dd class="text-primary">Side by side waves</dd>
+                      </div>
+                    </dl>
+                  </article>
+                </div>
+
+                <div class="boardroom-actions">
+                  <button id="btn-boardroom-preview" type="button" class="btn btn-primary button-sm">
+                    <span>Play boardroom preview</span>
+                    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                      <path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z" />
+                    </svg>
+                  </button>
+                  <span class="caption-5 responsive-cap text-muted">
+                    Scrolls to the interactive wave and sprouts the three month R&amp;D branch.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. MARKET OPPORTUNITY & COMPETITIVE MATRIX -->
+          <section id="market" class="section-band bg-base">
+            <div class="container-lg reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">Market opportunity &amp; moat</p>
+                <h2 class="heading-3 text-primary section-title">Built for executives, built to scale across six sectors</h2>
+                <p class="body-3 text-muted">
+                  Starting with executive leadership and strategy teams while extending a
+                  shared wave metaphor across six high stakes planning segments.
+                </p>
+              </div>
+
+              <div class="segments-grid">
+                <article class="step-card">
+                  <span class="caption-5 responsive-cap font-mono-data text-cyan">Executive leadership</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Board ready visualisation</h3>
+                  <p class="body-6 text-muted">Replace static slide decks and spreadsheet rows with live scenario clarity during board reviews.</p>
+                </article>
+                <article class="step-card">
+                  <span class="caption-5 responsive-cap font-mono-data text-cyan">Strategy &amp; consulting</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Parallel scenario presentations</h3>
+                  <p class="body-6 text-muted">Substitute 80 page consultant deliverables with interactive multi path client exploration.</p>
+                </article>
+                <article class="step-card">
+                  <span class="caption-5 responsive-cap font-mono-data text-cyan">Engineering &amp; product</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Multi phase delivery risk</h3>
+                  <p class="body-6 text-muted">Complement ticket tracking with dependency propagation and probabilistic launch modeling.</p>
+                </article>
+                <article class="step-card">
+                  <span class="caption-5 responsive-cap font-mono-data text-cyan">Creative agencies</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Campaign flight paths</h3>
+                  <p class="body-6 text-muted">Show clients a coherent strategic trajectory rather than a flat checklist of deliverables.</p>
+                </article>
+                <article class="step-card">
+                  <span class="caption-5 responsive-cap font-mono-data text-cyan">Ambitious operators</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Five year career roadmaps</h3>
+                  <p class="body-6 text-muted">Model personal career milestones and skill bets with executive level visual rigor.</p>
+                </article>
+                <article class="step-card">
+                  <span class="caption-5 responsive-cap font-mono-data text-cyan">Public sector &amp; NGOs</span>
+                  <h3 class="title-3 responsive-title-lg text-primary">Capital rollout planning</h3>
+                  <p class="body-6 text-muted">Evaluate probabilistic schedule scenarios for complex infrastructure and public programs.</p>
+                </article>
+              </div>
+
+              <!-- Competitive Landscape -->
+              <div class="comp-wrap">
+                <div class="comp-head">
+                  <span class="title-3 text-primary">Competitive landscape analysis</span>
+                  <span class="caption-5 font-mono-data text-muted">Positioned across three combined capabilities</span>
+                </div>
+
+                <!-- Mobile Stacked Cards (< md) -->
+                <div class="comp-mobile-list">
+                  <article class="comp-mobile-card">
+                    <div class="comp-mobile-card-head">
+                      <span class="title-4 text-primary">Traditional PM tools</span>
+                      <span class="caption-5 font-mono-data text-muted">Jira, Monday, Asana</span>
+                    </div>
+                    <p class="caption-4 text-muted">Gap: No simulation; built for task lists rather than strategy</p>
+                    <p class="caption-3 text-emerald">VANTAGE: Living wave flow and strategic momentum</p>
+                  </article>
+                  <article class="comp-mobile-card">
+                    <div class="comp-mobile-card-head">
+                      <span class="title-4 text-primary">AI roadmap tools</span>
+                      <span class="caption-5 font-mono-data text-muted">Aha!, Productboard, Craft.io</span>
+                    </div>
+                    <p class="caption-4 text-muted">Gap: AI assists ticket backlog prioritization only</p>
+                    <p class="caption-3 text-emerald">VANTAGE: Parallel scenario probabilistic simulation</p>
+                  </article>
+                  <article class="comp-mobile-card">
+                    <div class="comp-mobile-card-head">
+                      <span class="title-4 text-primary">Enterprise planning</span>
+                      <span class="caption-5 font-mono-data text-muted">Anaplan, Mosaic, Epicflow</span>
+                    </div>
+                    <p class="caption-4 text-muted">Gap: Enterprise locked finance workflows without conversational UI</p>
+                    <p class="caption-3 text-emerald">VANTAGE: Accessible conversational scenario modeling</p>
+                  </article>
+                  <article class="comp-mobile-card">
+                    <div class="comp-mobile-card-head">
+                      <span class="title-4 text-primary">Visual whiteboards</span>
+                      <span class="caption-5 font-mono-data text-muted">Miro, SharpCloud</span>
+                    </div>
+                    <p class="caption-4 text-muted">Gap: Freeform drawings with zero prediction intelligence</p>
+                    <p class="caption-3 text-emerald">VANTAGE: DAG dependency graph and Monte Carlo scoring</p>
+                  </article>
+                  <article class="comp-mobile-card comp-mobile-card--highlight">
+                    <div class="comp-mobile-card-head">
+                      <span class="title-4 text-primary">VANTAGE</span>
+                      <span class="caption-5 font-mono-data text-muted">Target platform</span>
+                    </div>
+                    <p class="caption-4 text-muted">Gap: Unified category position</p>
+                    <p class="caption-3 text-cyan">VANTAGE: Conversational AI, visual simulation, and probability scoring</p>
+                  </article>
+                </div>
+
+                <!-- Desktop Table (md+) -->
+                <div class="comp-desktop-table">
+                  <table class="comp-table">
+                    <thead>
+                      <tr class="caption-4 font-mono-data">
+                        <th scope="col">Category</th>
+                        <th scope="col">Market examples</th>
+                        <th scope="col">Gap in current tools</th>
+                        <th scope="col">VANTAGE edge</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="body-4 text-primary">Traditional PM tools</td>
+                        <td class="body-6 text-muted">Jira, Monday, Asana</td>
+                        <td class="body-6 text-muted">No simulation; built for task lists rather than strategy</td>
+                        <td class="body-5 text-emerald">Living wave flow and strategic momentum</td>
+                      </tr>
+                      <tr>
+                        <td class="body-4 text-primary">AI roadmap tools</td>
+                        <td class="body-6 text-muted">Aha!, Productboard, Craft.io</td>
+                        <td class="body-6 text-muted">AI assists ticket backlog prioritization only</td>
+                        <td class="body-5 text-emerald">Parallel scenario probabilistic simulation</td>
+                      </tr>
+                      <tr>
+                        <td class="body-4 text-primary">Enterprise planning</td>
+                        <td class="body-6 text-muted">Anaplan, Mosaic, Epicflow</td>
+                        <td class="body-6 text-muted">Enterprise locked finance workflows without conversational UI</td>
+                        <td class="body-5 text-emerald">Accessible conversational scenario modeling</td>
+                      </tr>
+                      <tr>
+                        <td class="body-4 text-primary">Visual whiteboards</td>
+                        <td class="body-6 text-muted">Miro, SharpCloud</td>
+                        <td class="body-6 text-muted">Freeform drawings with zero prediction intelligence</td>
+                        <td class="body-5 text-emerald">DAG dependency graph and Monte Carlo scoring</td>
+                      </tr>
+                      <tr class="is-highlight">
+                        <td class="body-4 text-primary">VANTAGE</td>
+                        <td class="body-6 text-muted">Target platform</td>
+                        <td class="body-6 text-muted">Unified category position</td>
+                        <td class="body-5 text-cyan">Conversational AI, visual simulation, and probability scoring</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. TECHNICAL ARCHITECTURE -->
+          <section id="architecture" class="section-band bg-band">
+            <div class="container-lg reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">Technical architecture</p>
+                <h2 class="heading-3 text-primary section-title">Three layer system architecture</h2>
+                <p class="body-3 text-muted">
+                  Each layer provides independent value while their integration forms a
+                  defensible data and simulation moat.
+                </p>
+              </div>
+
+              <div class="arch-grid">
+                <article class="card-surface problem-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Layer 01</span>
+                    <h3 class="heading-5 text-primary">Presentation Layer</h3>
+                    <p class="body-6 text-muted">Animated wave canvas, parallel branch rendering, side panel editing, and continuous zoom navigation.</p>
+                  </div>
+                  <ul class="spec-box caption-5 responsive-cap font-mono-data text-muted">
+                    <li>· React with Vite and Framer Motion</li>
+                    <li>· SVG Quadratic Bezier curve paths</li>
+                    <li>· High contrast obsidian surface system</li>
+                    <li>· Hardware composited motion layers</li>
+                  </ul>
+                </article>
+
+                <article class="card-surface problem-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Layer 02</span>
+                    <h3 class="heading-5 text-primary">Intelligence Layer</h3>
+                    <p class="body-6 text-muted">Conversational copilot, domain knowledge retrieval, plan interrogation, and assumption stress testing.</p>
+                  </div>
+                  <ul class="spec-box caption-5 responsive-cap font-mono-data text-muted">
+                    <li>· Foundation LLM reasoning core</li>
+                    <li>· Structured PM frameworks dataset</li>
+                    <li>· Domain RAG pipeline for industry depth</li>
+                    <li>· Live WebSocket session updates</li>
+                  </ul>
+                </article>
+
+                <article class="card-surface problem-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Layer 03</span>
+                    <h3 class="heading-5 text-primary">Simulation Layer</h3>
+                    <p class="body-6 text-muted">Probabilistic scoring, Monte Carlo outcome modeling, and directed acyclic graph dependency propagation.</p>
+                  </div>
+                  <ul class="spec-box caption-5 responsive-cap font-mono-data text-muted">
+                    <li>· Python backend built on FastAPI</li>
+                    <li>· Monte Carlo probability engine</li>
+                    <li>· DAG task graph auto propagation</li>
+                    <li>· Redis state synchronization</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div class="card-surface">
+                <h3 class="heading-5 text-primary" style="margin-bottom: 1.25rem;">Phased training data strategy</h3>
+                <div class="training-grid">
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.375rem;">
+                    <span class="title-4 font-mono-data text-cyan">Phase 1 · Prelaunch</span>
+                    <p class="body-6 text-muted">PMI research datasets on project overruns, software and construction failure patterns, and synthetic benchmark playbooks.</p>
+                  </div>
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.375rem;">
+                    <span class="title-4 font-mono-data text-cyan">Phase 2 · Early traction</span>
+                    <p class="body-6 text-muted">Teams contribute historical project outcomes in exchange for calibrated forecasts through a voluntary anonymized benchmark pool.</p>
+                  </div>
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.375rem;">
+                    <span class="title-4 font-mono-data text-cyan">Phase 3 · At scale</span>
+                    <p class="body-6 text-muted">Completed plans and committed strategic branches continuously refine proprietary probability weights across sectors.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. BUILD ROADMAP -->
+          <section id="roadmap" class="section-band bg-base">
+            <div class="container-lg reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">Execution plan</p>
+                <h2 class="heading-3 text-primary section-title">Four phase build roadmap</h2>
+                <p class="body-3 text-muted">
+                  A milestone driven rollout taking VANTAGE from live proof of concept
+                  to enterprise simulation infrastructure.
+                </p>
+              </div>
+
+              <div class="roadmap-grid">
+                <article class="roadmap-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-emerald">Phase 1 · Months 1 to 3</span>
+                    <h3 class="heading-5 text-primary">The Living Wave</h3>
+                    <p class="body-6 text-muted">A usable single timeline tool proving the core visual metaphor.</p>
+                    <ul class="caption-5 responsive-cap text-muted" style="display: flex; flex-direction: column; gap: 0.375rem; padding-top: 0.375rem;">
+                      <li>· Infinite wave with Bezier geometry</li>
+                      <li>· Four task viewport focus and pagination</li>
+                      <li>· Structured side panel milestone editing</li>
+                      <li>· Obsidian and light theme parity</li>
+                      <li>· 50 to 100 beta users across 3 sectors</li>
+                    </ul>
+                  </div>
+                  <div class="roadmap-status caption-4 responsive-cap-strong font-mono-data text-emerald">Status: POC live</div>
+                </article>
+
+                <article class="roadmap-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-amber">Phase 2 · Months 4 to 7</span>
+                    <h3 class="heading-5 text-primary">The Branching Engine</h3>
+                    <p class="body-6 text-muted">Ships the primary differentiator: scenario branching from any node.</p>
+                    <ul class="caption-5 responsive-cap text-muted" style="display: flex; flex-direction: column; gap: 0.375rem; padding-top: 0.375rem;">
+                      <li>· Direct branch trigger on milestone nodes</li>
+                      <li>· Parallel secondary wave rendering</li>
+                      <li>· Split screen compare mode</li>
+                      <li>· Animated primary path commit swap</li>
+                      <li>· Boardroom pivot playback mode</li>
+                    </ul>
+                  </div>
+                  <div class="roadmap-status caption-4 responsive-cap-strong font-mono-data text-primary">Target: Months 4 to 7</div>
+                </article>
+
+                <article class="roadmap-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Phase 3 · Months 8 to 13</span>
+                    <h3 class="heading-5 text-primary">Prediction Engine</h3>
+                    <p class="body-6 text-muted">Adds probabilistic intelligence that makes VANTAGE predictive.</p>
+                    <ul class="caption-5 responsive-cap text-muted" style="display: flex; flex-direction: column; gap: 0.375rem; padding-top: 0.375rem;">
+                      <li>· Python Monte Carlo simulation engine</li>
+                      <li>· Confidence score overlay (0 to 100%)</li>
+                      <li>· DAG dependency auto propagation</li>
+                      <li>· Natural language scenario triggers</li>
+                      <li>· Domain RAG knowledge selector</li>
+                    </ul>
+                  </div>
+                  <div class="roadmap-status caption-4 responsive-cap-strong font-mono-data text-primary">Target: Months 8 to 13</div>
+                </article>
+
+                <article class="roadmap-card">
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Phase 4 · Months 14 to 20</span>
+                    <h3 class="heading-5 text-primary">Scale &amp; Ecosystem</h3>
+                    <p class="body-6 text-muted">Builds multiplayer collaboration, audit trails, and data moat.</p>
+                    <ul class="caption-5 responsive-cap text-muted" style="display: flex; flex-direction: column; gap: 0.375rem; padding-top: 0.375rem;">
+                      <li>· Multiplayer wave collaboration</li>
+                      <li>· Decision memory audit logs</li>
+                      <li>· Board PDF and slide deck exports</li>
+                      <li>· Jira, Slack, and Google Calendar sync</li>
+                      <li>· Enterprise dashboard embed APIs</li>
+                    </ul>
+                  </div>
+                  <div class="roadmap-status caption-4 responsive-cap-strong font-mono-data text-primary">Target: Months 14 to 20</div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. INVESTOR BRIEF, TEAM & DILIGENCE -->
+          <section id="investors" class="section-band bg-band">
+            <div class="container-md reveal-section">
+              <div class="investor-card">
+                <div class="investor-header">
+                  <div style="max-width: 42rem; display: flex; flex-direction: column; gap: 0.625rem;">
+                    <span class="caption-5 responsive-cap font-mono-data text-cyan">Investor brief · Port Harcourt, Nigeria</span>
+                    <h2 class="heading-2 text-primary">Invest in the platform where strategy becomes simulation</h2>
+                    <p class="body-3 text-muted">
+                      The wave timeline proof of concept is live, the founding team is in
+                      place, and conversations are open with early stage backers for the
+                      90 day Phase 1 production sprint.
+                    </p>
+                  </div>
+                  <span class="caption-4 responsive-cap-strong font-mono-data text-emerald" style="flex-shrink: 0;">Status: Open to investors</span>
+                </div>
+
+                <!-- 4 Key Stats -->
+                <div class="investor-stats-grid">
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                    <span class="heading-4 responsive-heading font-mono-data text-primary">Live</span>
+                    <span class="caption-5 text-muted">Proof of concept deployed</span>
+                  </div>
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                    <span class="heading-4 responsive-heading font-mono-data text-primary">6</span>
+                    <span class="caption-5 text-muted">Target audience segments</span>
+                  </div>
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                    <span class="heading-4 responsive-heading font-mono-data text-primary">4</span>
+                    <span class="caption-5 text-muted">Phase build roadmap</span>
+                  </div>
+                  <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                    <span class="heading-4 responsive-heading font-mono-data text-primary">90</span>
+                    <span class="caption-5 text-muted">Day Phase 1 MVP sprint</span>
+                  </div>
+                </div>
+
+                <!-- Proof Checklist -->
+                <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+                  <h3 class="title-2 text-primary">Verified progress available for inspection</h3>
+                  <div class="proof-grid">
+                    <div class="proof-item body-6 text-primary">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" /></svg>
+                      <span>Live proof of concept deployed (password protected, access sent on request)</span>
+                    </div>
+                    <div class="proof-item body-6 text-primary">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" /></svg>
+                      <span>Complete product concept, user flows, and boardroom simulation demo</span>
+                    </div>
+                    <div class="proof-item body-6 text-primary">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" /></svg>
+                      <span>Architecture specified across SVG Bezier geometry, Framer Motion, and DAG state</span>
+                    </div>
+                    <div class="proof-item body-6 text-primary">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" /></svg>
+                      <span>Competitive audit showing no direct incumbent uniting all three layers</span>
+                    </div>
+                    <div class="proof-item body-6 text-primary">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" /></svg>
+                      <span>Six target segments defined and entering structured customer validation interviews</span>
+                    </div>
+                    <div class="proof-item body-6 text-primary">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" style="margin-top: 2px; flex-shrink: 0;" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" /></svg>
+                      <span>Disciplined four phase roadmap with clear 90 day Phase 1 execution milestones</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Founding Team (stacked cleanly on mobile, 3 columns on desktop) -->
+                <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+                  <h3 class="title-2 text-primary">Founding team</h3>
+                  <div class="team-grid">
+                    <article class="team-card">
+                      <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+                        <div style="display: flex; align-items: center; gap: 0.625rem; min-width: 0;">
+                          <div class="team-avatar">
+                            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" /></svg>
+                          </div>
+                          <div style="min-width: 0;">
+                            <h4 class="title-4 responsive-title text-primary">Dennis Ndubueze</h4>
+                            <p class="caption-5 text-muted">Founder · Product, Strategy, Go to Market</p>
+                          </div>
+                        </div>
+                        <span class="caption-4 font-mono-data text-cyan">Founder</span>
+                        <ul class="team-tasks caption-4 text-muted">
+                          <li>· Product vision and concept architecture</li>
+                          <li>· Market positioning and competitive strategy</li>
+                          <li>· Go to market execution and customer discovery</li>
+                          <li>· Executive narrative and investor partnerships</li>
+                          <li>· Domain partner sourcing for benchmark datasets</li>
+                        </ul>
+                      </div>
+                      <div class="team-links caption-4 font-mono-data">
+                        <span class="text-subtle">Portfolio: {{dennisPortfolioUrl}}</span>
+                        <span class="text-subtle">LinkedIn: {{dennisLinkedinUrl}}</span>
+                      </div>
+                    </article>
+
+                    <article class="team-card">
+                      <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+                        <div style="display: flex; align-items: center; gap: 0.625rem; min-width: 0;">
+                          <div class="team-avatar">
+                            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" /></svg>
+                          </div>
+                          <div style="min-width: 0;">
+                            <h4 class="title-4 responsive-title text-primary">Kingsley Nwabueze Jide</h4>
+                            <p class="caption-5 text-muted">Founding AI Engineer · Technology &amp; AI</p>
+                          </div>
+                        </div>
+                        <span class="caption-4 font-mono-data text-cyan">Founding team</span>
+                        <ul class="team-tasks caption-4 text-muted">
+                          <li>· LLM orchestration, fine tuning, and RAG architecture</li>
+                          <li>· Monte Carlo simulation engine and dependency DAG</li>
+                          <li>· FastAPI backend and live WebSocket infrastructure</li>
+                          <li>· Training data pipelines and output evaluation</li>
+                          <li>· 60fps SVG and canvas rendering performance</li>
+                        </ul>
+                      </div>
+                      <div class="team-links caption-4 font-mono-data">
+                        <a
+                          href="https://kingsleyjide.online"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-primary"
+                          style="display: inline-flex; align-items: center; gap: 0.375rem; text-decoration: underline; text-underline-offset: 4px;"
+                        >
+                          <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm87.63,96H175.8c-1.41-28.46-10.27-55.47-25.12-77.09A88.2,88.2,0,0,1,215.63,120ZM128,40.42c18.69,22.07,30.22,50.56,31.78,79.58H96.22C97.78,91,109.31,62.49,128,40.42ZM105.32,42.91C90.47,64.53,81.61,91.54,80.2,120H40.37A88.2,88.2,0,0,1,105.32,42.91ZM40.37,136H80.2c1.41,28.46,10.27,55.47,25.12,77.09A88.2,88.2,0,0,1,40.37,136ZM128,215.58c-18.69-22.07-30.22-50.56-31.78-79.58h63.56C158.22,165,146.69,193.51,128,215.58Zm22.68-2.49C165.53,191.47,174.39,164.46,175.8,136h39.83A88.2,88.2,0,0,1,150.68,213.09Z" /></svg>
+                          <span>Portfolio</span>
+                        </a>
+                        <span class="text-subtle">LinkedIn: {{kingsleyLinkedinUrl}}</span>
+                      </div>
+                    </article>
+
+                    <article class="team-card">
+                      <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+                        <div style="display: flex; align-items: center; gap: 0.625rem; min-width: 0;">
+                          <div class="team-avatar">
+                            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" /></svg>
+                          </div>
+                          <div style="min-width: 0;">
+                            <h4 class="title-4 responsive-title text-primary">Victor</h4>
+                            <p class="caption-5 text-muted">Founding Frontend Developer</p>
+                          </div>
+                        </div>
+                        <span class="caption-4 font-mono-data text-cyan">Founding team</span>
+                        <ul class="team-tasks caption-4 text-muted">
+                          <li>· Living Wave interface and visual system</li>
+                          <li>· Interactive simulation dashboard and landing experience</li>
+                          <li>· Accessible, responsive layouts across mobile and desktop</li>
+                        </ul>
+                      </div>
+                      <div class="team-links caption-4 font-mono-data">
+                        <span class="text-subtle">Portfolio: {{victorPortfolioUrl}}</span>
+                        <span class="text-subtle">LinkedIn: {{victorLinkedinUrl}}</span>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <!-- Capital Allocation (2x2 Grid) -->
+                <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+                  <h3 class="title-2 text-primary">What your investment unlocks</h3>
+                  <div class="capital-grid">
+                    <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                      <span class="title-4 responsive-title text-primary">Phase 1 production MVP</span>
+                      <p class="body-6 text-muted">A focused 90 day engineering sprint taking VANTAGE from live proof of concept to production deployment.</p>
+                    </div>
+                    <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                      <span class="title-4 responsive-title text-primary">Simulation &amp; AI core</span>
+                      <p class="body-6 text-muted">Domain RAG retrieval pipeline, Monte Carlo scoring models, and DAG propagation backend.</p>
+                    </div>
+                    <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                      <span class="title-4 responsive-title text-primary">Benchmark data partnerships</span>
+                      <p class="body-6 text-muted">Collaborations with domain practitioners that calibrate schedule risk weights across industries.</p>
+                    </div>
+                    <div class="card-panel" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                      <span class="title-4 responsive-title text-primary">Design partner cohort</span>
+                      <p class="body-6 text-muted">Onboarding 10 to 15 early strategy teams to validate Phase 1 workflows across core sectors.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Diligence Steps -->
+                <div class="diligence-box">
+                  <h3 class="title-3 text-primary">Investor diligence process</h3>
+                  <ol class="body-6 text-muted" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <li style="display: flex; align-items: flex-start; gap: 0.625rem;">
+                      <span class="font-mono-data text-cyan" style="flex-shrink: 0;">01.</span>
+                      <span>Request access through the form below so Dennis can send the proof of concept password directly.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 0.625rem;">
+                      <span class="font-mono-data text-cyan" style="flex-shrink: 0;">02.</span>
+                      <span>Join a technical architecture walkthrough with AI Engineer Kingsley Nwabueze Jide.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 0.625rem;">
+                      <span class="font-mono-data text-cyan" style="flex-shrink: 0;">03.</span>
+                      <span>Review the four phase roadmap and 90 day Phase 1 milestones with Dennis.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 0.625rem;">
+                      <span class="font-mono-data text-cyan" style="flex-shrink: 0;">04.</span>
+                      <span>Align on round terms ({{roundTarget}}, minimum check {{minimumCheck}}) and strategic network support.</span>
+                    </li>
+                  </ol>
+                </div>
+
+                <!-- Investor CTA Row -->
+                <div class="investor-cta-row">
+                  <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                    <span class="title-2 text-primary">Schedule a technical walkthrough with Dennis</span>
+                    <span class="caption-4 responsive-cap-body text-muted">
+                      The proof of concept is password protected. Request access to receive credentials directly.
+                    </span>
+                  </div>
+
+                  <div class="investor-cta-buttons">
+                    <a
+                      href="https://vantage-tawny-rho.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-surface button-sm"
+                    >
+                      <span>Open POC URL</span>
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
+                      </svg>
+                    </a>
+
+                    <button type="button" data-open-investor-modal class="btn btn-primary button-sm">
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z" />
+                      </svg>
+                      <span>Request POC access</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- WORD-BY-WORD TAGLINE REVEAL -->
+          <section id="tagline-section" aria-label="Core value statement" class="section-tagline">
+            <div id="tagline-container" class="container-md">
+              <p class="caption-5 responsive-cap font-mono-data text-muted" style="margin-bottom: 1rem;">Strategic conviction</p>
+              <h2 class="heading-2 tagline-title">
+                <span class="tagline-line">
+                  <span class="tagline-word">Static</span><span class="tagline-word">roadmaps</span><span class="tagline-word">fracture</span><span class="tagline-word">the</span><span class="tagline-word">moment</span><span class="tagline-word">reality</span><span class="tagline-word">shifts.</span>
+                </span>
+                <span class="tagline-line">
+                  <span class="tagline-word">VANTAGE</span><span class="tagline-word">turns</span><span class="tagline-word">executive</span><span class="tagline-word">strategy</span><span class="tagline-word">into</span><span class="tagline-word">branching</span><span class="tagline-word">simulations</span><span class="tagline-word">you</span><span class="tagline-word">can</span><span class="tagline-word">test</span><span class="tagline-word">before</span><span class="tagline-word">committing</span><span class="tagline-word">capital.</span>
+                </span>
+              </h2>
+            </div>
+          </section>
+
+          <!-- INVESTOR FAQ SECTION -->
+          <section id="faq" class="section-band bg-base">
+            <div class="container-sm reveal-section">
+              <div class="section-head">
+                <p class="caption-5 responsive-cap font-mono-data text-muted section-kicker">Investor diligence FAQ</p>
+                <h2 class="heading-3 text-primary section-title">Common questions before requesting access</h2>
+                <p class="body-3 text-muted">
+                  Direct answers on what is live today, how the simulation stack works,
+                  and how investor introductions proceed.
+                </p>
+              </div>
+
+              <div id="faq-list" class="faq-list">
+                <div class="faq-item is-open">
+                  <button type="button" aria-expanded="true" class="faq-trigger">
+                    <span class="title-3 text-primary">What is live today versus what is in development?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      The interactive Living Wave proof of concept is deployed and live today behind password protection. Branch sprouting, Monte Carlo probability scoring, and conversational AI plan inspection are actively scoped for Phases 2 and 3 and are illustrated here using sample data.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">How do investors get access to the live proof of concept?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      Click Request POC access anywhere on this page and submit your name and email. Dennis Ndubueze reviews every request personally and sends the private URL password along with walkthrough scheduling options.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">Why build a wave timeline instead of improving a Gantt chart?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      Gantt charts force executives to stare at dense task rows. A wave timeline limits focus to four strategic milestones per viewport, making schedule momentum, contention, and parallel branch divergence immediately legible in a boardroom.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">What creates long term defensibility against major PM platforms?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      Task tools like Jira and Asana optimize for bottom up ticket velocity. VANTAGE combines an executive visual wave, conversational plan interrogation, and a proprietary DAG plus Monte Carlo dataset built from completed strategic plans over time.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">How are probability scores and confidence metrics generated?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      In Phase 3, the simulation layer models task dependencies as a directed acyclic graph and runs Monte Carlo iterations seeded by historical overrun benchmarks and domain RAG context. Confidence numbers displayed on this page are illustrative sample figures.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">What are the round terms and target raise?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      VANTAGE is currently opening early stage investor conversations for the 90 day Phase 1 production sprint. Specific target raise ({{roundTarget}}) and minimum check ({{minimumCheck}}) details are shared directly during investor introductions.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">How does VANTAGE protect confidential strategic plans?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      Client roadmaps remain isolated per workspace. Benchmarking contributions in Phase 2 will be strictly voluntary and anonymized before updating any shared risk models. Full legal notice details will be linked at {{privacyPolicyUrl}}.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false" class="faq-trigger">
+                    <span class="title-3 text-primary">Where is the founding team based and what is their execution track record?</span>
+                    <svg class="faq-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" /></svg>
+                  </button>
+                  <div class="faq-body is-hidden">
+                    <p class="body-6 text-muted" style="padding-top: 0.75rem;">
+                      The founding team operates from Port Harcourt, Nigeria, led by founder Dennis Ndubueze (Product and Go to Market), AI Engineer Kingsley Nwabueze Jide (LLM and simulation systems), and Frontend Developer Victor.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FINAL PRIMARY CTA -->
+          <section class="section-cta">
+            <div class="container-sm cta-center reveal-section">
+              <p class="caption-5 responsive-cap font-mono-data text-muted">Confidential investor access</p>
+              <h2 class="heading-2 text-primary" style="max-width: 680px;">Explore the live proof of concept with Dennis Ndubueze</h2>
+              <p class="body-3 text-muted" style="max-width: 680px;">
+                Request private credentials to inspect the Living Wave proof of concept
+                directly and schedule a walkthrough of the Phase 1 engineering sprint.
+              </p>
+
+              <button type="button" data-open-investor-modal class="btn btn-primary button-md" style="padding: 0.625rem 1rem;">
+                <span>Request POC access</span>
+                <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z" />
+                </svg>
+              </button>
+
+              <div class="cta-reassurance caption-5 responsive-cap text-muted">
+                <span style="display: inline-flex; align-items: center; gap: 0.375rem;">
+                  <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" aria-hidden="true">
+                    <path d="M208,40H48A16,16,0,0,0,32,56v58.78c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm0,74.79c0,78.42-66.35,104.62-80,109.18-13.53-4.51-80-30.69-80-109.18V56H208ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.68l50.34-50.34a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z" />
+                  </svg>
+                  <span>No commitment required</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Direct founder walkthrough</span>
+                <span aria-hidden="true">·</span>
+                <span>Credentials sent on approval</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container-lg footer-inner">
+          <div class="footer-brand caption-4">
+            <span class="title-4 text-primary">VANTAGE</span>
+            <span aria-hidden="true">·</span>
+            <span>Visualise the momentum of strategy</span>
+            <span aria-hidden="true">·</span>
+            <span>Confidential investor brief · October 2026</span>
+          </div>
+
+          <nav aria-label="Footer links" class="footer-nav-grid caption-4">
+            <button id="btn-footer-privacy" type="button" class="footer-link-tile">Privacy policy</button>
+            <button id="btn-footer-terms" type="button" class="footer-link-tile">Terms of use</button>
+            <a
+              href="https://vantage-tawny-rho.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link-tile"
+            >
+              POC preview
+            </a>
+            <button id="btn-trigger-404" type="button" class="footer-link-tile">404 view</button>
+            <a href="#vision" class="footer-link-tile footer-link-tile--top">
+              <span>Top</span>
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </footer>
+
+      <!-- INVESTOR ACCESS MODAL -->
+      <div id="investor-modal" role="dialog" aria-modal="true" aria-labelledby="investor-modal-title" class="modal-backdrop is-hidden">
+        <div class="modal-card">
+          <button id="btn-investor-close" type="button" aria-label="Close dialog" class="modal-close">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" />
+            </svg>
+          </button>
+
+          <span class="caption-4 font-mono-data text-cyan" style="display: block; margin-bottom: 0.5rem;">Investor access &amp; walkthrough</span>
+          <h3 id="investor-modal-title" class="heading-5 text-primary" style="margin-bottom: 0.5rem;">Connect with Dennis Ndubueze</h3>
+          <p class="body-6 text-muted" style="margin-bottom: 1.5rem;">
+            Request private credentials for the deployed proof of concept or schedule
+            a walkthrough of the 90 day Phase 1 build.
+          </p>
+
+          <div id="investor-success-panel" role="status" class="success-box is-hidden">
+            <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" class="text-emerald" aria-hidden="true">
+              <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z" />
+            </svg>
+            <p class="title-3 text-primary">Request sent to Dennis.</p>
+            <p class="body-6 text-muted">
+              Your POC access request has been logged and Dennis will reply directly to <span id="investor-success-email"></span>.
+            </p>
+            <button id="btn-investor-done" type="button" class="btn btn-primary button-sm" style="margin-top: 0.5rem;">Done</button>
+          </div>
+
+          <form id="investor-access-form" novalidate class="modal-form">
+            <div class="field-group">
+              <label for="investor-name" class="caption-3 text-primary">Full name</label>
+              <input id="investor-name" type="text" required placeholder="Adaeze Okafor" class="field-input body-6" />
+            </div>
+
+            <div class="field-group">
+              <label for="investor-email" class="caption-3 text-primary">Work email</label>
+              <input id="investor-email" type="email" required placeholder="name@fund.com" class="field-input body-6" />
+            </div>
+
+            <div class="field-group">
+              <label for="investor-role" class="caption-3 text-primary">Role or interest</label>
+              <select id="investor-role" class="field-input body-6">
+                <option value="Investor, angel, or venture fund">Investor, angel, or venture fund</option>
+                <option value="Strategy executive or beta user">Strategy executive or beta user</option>
+                <option value="Strategic partnership inquiry">Strategic partnership inquiry</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="investor-note" class="caption-3 text-primary">Note or LinkedIn profile</label>
+              <textarea id="investor-note" rows="3" placeholder="Share your fund focus, stage interest, or context for the walkthrough..." class="field-textarea body-6"></textarea>
+            </div>
+
+            <div class="sr-only" aria-hidden="true">
+              <label for="investor-website">Website</label>
+              <input id="investor-website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <label class="consent-row caption-2 text-muted">
+              <input id="investor-consent" type="checkbox" style="margin-top: 4px; width: 16px; height: 16px; flex-shrink: 0;" />
+              <span>I consent to VANTAGE storing these details solely so Dennis can respond with POC access.</span>
+            </label>
+
+            <div id="investor-error-banner" role="alert" class="alert-banner caption-4 is-hidden">
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" class="text-amber" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z" />
+              </svg>
+              <span id="investor-error-text"></span>
+            </div>
+
+            <div id="investor-submit-skeleton" aria-busy="true" aria-label="Sending request" class="skeleton-submit is-hidden"></div>
+
+            <button id="btn-investor-submit" type="submit" class="btn btn-primary btn-full button-md">
+              Send access request
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- LEGAL MODAL -->
+      <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="modal-backdrop is-hidden">
+        <div class="modal-card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <button id="btn-legal-close" type="button" aria-label="Close legal notice" class="modal-close">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" />
+            </svg>
+          </button>
+
+          <span class="caption-4 font-mono-data text-muted">Legal documentation</span>
+          <h3 id="legal-modal-title" class="heading-5 text-primary">Privacy policy</h3>
+
+          <div id="legal-privacy-body" class="body-6 text-muted" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <p>
+              Contact details submitted through the VANTAGE investor access form are
+              used strictly to verify proof of concept requests and coordinate
+              walkthrough meetings with Dennis Ndubueze.
+            </p>
+            <p>
+              VANTAGE does not sell or distribute investor inquiry data to third
+              parties. The published policy document will live at {{privacyPolicyUrl}}.
+            </p>
+          </div>
+
+          <div id="legal-terms-body" class="body-6 text-muted is-hidden" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <p>
+              Figures, branch simulations, and probability indicators shown on this
+              investor brief are illustrative sample projections rather than audited
+              financial commitments.
+            </p>
+            <p>
+              Full legal terms governing private proof of concept evaluation will
+              be published at {{termsUrl}}.
+            </p>
+          </div>
+
+          <button id="btn-legal-close-notice" type="button" class="btn btn-primary button-sm" style="align-self: flex-start; margin-top: 0.5rem;">
+            Close notice
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

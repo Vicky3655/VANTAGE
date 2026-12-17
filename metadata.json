@@ -1,0 +1,6 @@
+{
+  "name": "VANTAGE",
+  "description": "AI strategy simulation platform turning strategic plans into living, branching simulations. Investor brief and interactive Living Wave preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
